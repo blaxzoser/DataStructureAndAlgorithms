@@ -45,7 +45,34 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public int LengthOfLongest(string sentence)
         {
-            throw new NotImplementedException();
+            if(string.IsNullOrEmpty(sentence))
+                    return 0;          
+
+            HashSet<string> container = new HashSet<string>();
+            var words = sentence.Split(' ');
+            var left = 0;
+            var right = 0;
+            var max = 0;
+
+            if (words.Length == 1)
+                return 1;
+
+
+            while (right < words.Length) { 
+                var word = words[right];                
+                while (container.Contains(word))
+                {
+                      container.Remove(words[left]);
+                      left++;
+
+                }
+
+                container.Add(word);
+                max = Math.Max(max, right - left + 1);               
+                right++;
+            }
+            return max;
+
         }
     }
 }

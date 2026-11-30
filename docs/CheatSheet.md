@@ -159,7 +159,7 @@ for (int right = 0; right < n; right++)      // right ALWAYS moves: a[right] wan
 - The shrink loop uses `a[left]` on EVERY line. `a[right]` only appears in the `while` condition.
 - The window's summary can be a `HashSet` (already inside?), a `sum` (total inside) or a `Dictionary<char,int>` (how many of each inside).
 
-**Seen in:** `LongestSubstringWithoutRepeating` (+ reps `LongestUniqueNumbers`, `LongestUniqueWords`, `LongestUniqueSubstring`), `MaximumUniqueSubarraySum`, `MaximumSumDistinctSubarrayOfLengthK` (fixed size k), `LongestSubstringKDistinct` (Dictionary counts instead of a set)
+**Seen in:** `LongestSubstringWithoutRepeating` (+ reps `LongestUniqueNumbers`, `LongestUniqueWords`, `LongestUniqueSubstring`, `LongestUniqueSongs`), `MaximumUniqueSubarraySum`, `MaximumSumDistinctSubarrayOfLengthK` (fixed size k), `LongestSubstringKDistinct` (Dictionary counts instead of a set)
 
 ### Two pointers vs Sliding window: how to tell them apart
 
@@ -289,7 +289,8 @@ reversed = reversed * 10 + lastDigit; // 12   -> 123
 | `MaximumSumDistinctSubarrayOfLengthK.MaxSum` (medium) | Sliding window (fixed size k) + seen set + running sum | 15-20 min | | | Third round of the window: also shrink when full (`right - left == k`), count best only at size k |
 | `LongestUniqueNumbers.LengthOfLongest` (medium) | Sliding window + seen set (rep 1) | 10 min | 15 min | ✅ 9/10 | First clean window: 10/10 on the first run. The skeleton stuck once nothing else changed |
 | `LongestUniqueWords.LengthOfLongest` (medium) | Sliding window + seen set (rep 2) | 10-15 min | | | Same skeleton, `Split(' ')` first, loop over words |
-| `LongestUniqueSubstring.Find` (medium) | Sliding window + seen set (rep 3) | 15 min | | | Same skeleton, return the piece: `bestStart` + `Substring(start, length)` |
+| `LongestUniqueSubstring.Find` (medium) | Sliding window + seen set (rep 3) | 15 min | | ❌ | Same skeleton, return the piece: `bestStart` + `Substring(start, length)`. Swapped `left++`/`right++` again (as in `MaximumUniqueSubarraySum`): `right` grows (last line, always), `left` shrinks (inner while only). Never build the answer from a HashSet: no order |
+| `LongestUniqueSongs.Find` (medium) | Sliding window + seen set (rep of `LongestUniqueSubstring`) | 15 min | | | Same skeleton on a `List<string>`: `.Count`, return `GetRange(bestStart, best)` (start + length, like `Substring`) |
 | `LongestSubstringKDistinct.LengthOfLongest` (medium) | Sliding window + frequency count | 20 min | | | LATER (after the 3 reps). Set → `Dictionary<char,int>`; add first, then shrink while `Count > k`; remove a key when its count hits 0 |
 | `GroupAnagrams.Group` (medium) | Grouping with a Dictionary | 15 min | | | |
 | `AssignCookies.MaxContentChildren` (easy) | Greedy: sort + two pointers | 15 min | | | Step back from `ContainerWithMostWater` to learn greedy on a simpler problem |
@@ -303,7 +304,7 @@ and `ContainerWithMostWater` → `TrappingRainWater`
 and `IsSumPairEqualToTarget` (Samples) + `Sample2Refactor` → `ThreeSum` → `ThreeSumClosest`.
 
 Seen set / frequency count:
-`UniqueCharacters` → `FirstUniqueCharacter` → `ValidAnagram` → `RansomNote` → `LongestSubstringWithoutRepeating` → reps with the identical skeleton: `LongestUniqueNumbers` → `LongestUniqueWords` → `LongestUniqueSubstring` → `MaximumUniqueSubarraySum` → `MaximumSumDistinctSubarrayOfLengthK` → (later) `LongestSubstringKDistinct` → `GroupAnagrams`
+`UniqueCharacters` → `FirstUniqueCharacter` → `ValidAnagram` → `RansomNote` → `LongestSubstringWithoutRepeating` → reps with the identical skeleton: `LongestUniqueNumbers` → `LongestUniqueWords` → `LongestUniqueSubstring` → `LongestUniqueSongs` → `MaximumUniqueSubarraySum` → `MaximumSumDistinctSubarrayOfLengthK` → (later) `LongestSubstringKDistinct` → `GroupAnagrams`
 → `EmailGenerator` → `UsernameGenerator` (hard, ~1 hour each).
 
 Greedy (sort, then take the best local choice and never undo it):

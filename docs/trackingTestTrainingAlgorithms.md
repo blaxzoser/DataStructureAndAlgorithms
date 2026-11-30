@@ -51,7 +51,8 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | 27 | `LongestSubstringKDistinct.LengthOfLongest` | [LongestSubstringKDistinctTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestSubstringKDistinctTest.cs) | (20) | | | **LATER**: do it after #28–#30 are solved cleanly. It changes 2 things at once (`HashSet` → `Dictionary<char,int>` counts, AND add first / shrink after with `while (counts.Count > k)`). A count that hits 0 must be REMOVED. First try (2026-11-24) hung: `=+`, `left++` at the end, `text[left]` vs `text[right]` mixed up |
 | 28 | `LongestUniqueNumbers.LengthOfLongest` | [LongestUniqueNumbersTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueNumbersTest.cs) | 15 min (10) | 2026-11-24 | ✅ | **Score 9/10**: 10/10 tests pass on the first run, no help. Rep 1 of `LengthOfLongest`, identical skeleton (`int[]` instead of `string`). Null check first, no `Length == 1` case, `Remove(numbers[left])` + `left++` only inside the while, `Add(numbers[right])`, no `=+`: all 4 old mistakes fixed. Only gap: 5 min over the 10 min target |
 | 29 | `LongestUniqueWords.LengthOfLongest` | [LongestUniqueWordsTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueWordsTest.cs) | (10-15) | | | Rep 2 of `LengthOfLongest`, identical skeleton. Only change: `Split(' ')` first, then loop over words |
-| 30 | `LongestUniqueSubstring.Find` | [LongestUniqueSubstringTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueSubstringTest.cs) | (15) | | | Rep 3 of `LengthOfLongest`, identical skeleton. Only change: return the substring (`bestStart` + `Substring(start, length)`), `>` so the first one wins |
+| 30 | `LongestUniqueSubstring.Find` | [LongestUniqueSubstringTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueSubstringTest.cs) | (15) | 2026-11-30 | ❌ | Rep 3 of `LengthOfLongest`, identical skeleton. Only change: return the substring (`bestStart` + `Substring(start, length)`), `>` so the first one wins. Try 1 (7/10): loop driven by `left`, `if (!Contains)` with no Remove, built the answer from the HashSet (no order, current window not best). Try 2 (0/8): skeleton right but last line `left++` instead of `right++` → crash. Fixed with help. **`right++` is ALWAYS the last line; `left` moves ONLY in the shrink loop** |
+| 31 | `LongestUniqueSongs.Find` | [LongestUniqueSongsTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueSongsTest.cs) | (15) | | | Rep of `LongestUniqueSubstring.Find`, identical skeleton. Only change: `string` -> `List<string>` (`.Count`, `songs[right]`), return `songs.GetRange(bestStart, best)` instead of `Substring` (same start + length) |
 
 ## Hard
 
@@ -70,6 +71,6 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | Level | Total | ✅ | ❌ | Pending |
 |---|---|---|---|---|
 | Easy | 13 | 8 | 2 | 3 |
-| Medium | 12 | 1 | 1 | 10 |
+| Medium | 13 | 1 | 2 | 10 |
 | Hard | 5 | 1 | 0 | 4 |
-| **All** | **30** | **10** | **3** | **17** |
+| **All** | **31** | **10** | **4** | **17** |

@@ -24,6 +24,7 @@ reference solution in a separate method (e.g. `Sample1Refactor`) next to theirs.
 | `Samples/memory/` | | ValuesTypeVsReferenceType | `Test/MemoryTest.cs` |
 | `Samples/POCOS/` | | Person | |
 | `TrainingAlgorithms/algorithms/{easy,medium,hard}/` | library | Algorithm exercises (stubs) | `TestTrainingAlgorithms/algorithms/{easy,medium,hard}/` |
+| `TrainingAlgorithms/POCOS/` | | Person (Name, Age, City) for `List<Person>` reps | |
 | `TrainingLambdasAndLinq/lambdasAndLinq/easy/` | library | LINQ exercises: Where, First, Contains, Skip, SelectMany, GroupBy | `TestTrainingLambdasAndLinq/lambdasAndLinq/easy/` |
 | `TrainingLambdasAndLinq/POCOS/` | | Person, Order, Student, City, Employee, Customer (data for LINQ exercises) | |
 | `DataStructureAndAlgorithms/` | console app | Hello World entry point, unused | |
@@ -41,7 +42,7 @@ Current `TrainingAlgorithms` exercises, by pattern family:
   - hard: `ValidPalindromeSkipAndDelete`, `TrappingRainWater`, `ThreeSum` (sort + fix one + two pointers, unique triplets)
 - Seen set / frequency count (worked LINQ/sort versions live in `Samples/questions/arraysAndStrings` and `Samples/questions/lambdas/StringProblems.cs`)
   - easy: `UniqueCharacters` (`IsUnique` + `IsUniqueNoExtraSpace`), `FirstUniqueCharacter`, `ValidAnagram`, `RansomNote`
-  - medium: `LongestSubstringWithoutRepeating` (sliding window), reps with the identical skeleton `LongestUniqueNumbers` (int[]), `LongestUniqueWords` (split into words), `LongestUniqueSubstring` (return the piece), `LongestUniqueSongs` (same, on a `List<string>`, `GetRange`), `MaximumUniqueSubarraySum` (same window, best = biggest sum), `MaximumSumDistinctSubarrayOfLengthK` (same + fixed size k), `LongestSubstringKDistinct` (window + Dictionary counts, at most k distinct; LATER, changes 2 things at once), `GroupAnagrams`
+  - medium: `LongestSubstringWithoutRepeating` (sliding window), reps with the identical skeleton `LongestUniqueNumbers` (int[]), `LongestUniqueWords` (split into words), `LongestUniqueSubstring` (return the piece), `LongestUniqueSongs` (same, on a `List<string>`, `GetRange`), `MaximumUniqueSubarraySum` (same window, best = biggest sum), `MaximumSumDistinctSubarrayOfLengthK` (same + fixed size k), `LongestSubstringKDistinct` (window + Dictionary counts, at most k distinct; LATER, changes 2 things at once), `GroupAnagrams` + reps with the identical skeleton `GroupAnagramNames` (List<string>), `GroupAnagramWords` (sentence, Split), `GroupDigitAnagrams` (int[], key = sorted digits), `GroupAnagramNicknames` (List<Person> -> names), `GroupAnagramPeople` (List<Person> -> groups of Person)
   - hard (~1 hour, string parsing + repeat counter): `EmailGenerator`, `UsernameGenerator` (taken names, smallest free number)
 
 ## Conventions for training exercises

@@ -120,7 +120,7 @@ return new string(chars);
 
 > Template: fill in after you solve `UniqueCharacters`.
 
-**Seen in:** `UniqueCharacters`, `FirstUniqueCharacter`, `ValidAnagram`, `RansomNote`, `GroupAnagrams`
+**Seen in:** `UniqueCharacters`, `FirstUniqueCharacter`, `ValidAnagram`, `RansomNote`, `GroupAnagrams` (+ reps `GroupAnagramNames`, `GroupAnagramWords`, `GroupDigitAnagrams`, `GroupAnagramNicknames`, `GroupAnagramPeople`)
 
 **Common mistakes (from `EmailGenerator`, score 6/10, 90 min):**
 
@@ -292,7 +292,12 @@ reversed = reversed * 10 + lastDigit; // 12   -> 123
 | `LongestUniqueSubstring.Find` (medium) | Sliding window + seen set (rep 3) | 15 min | | ❌ | Same skeleton, return the piece: `bestStart` + `Substring(start, length)`. Swapped `left++`/`right++` again (as in `MaximumUniqueSubarraySum`): `right` grows (last line, always), `left` shrinks (inner while only). Never build the answer from a HashSet: no order |
 | `LongestUniqueSongs.Find` (medium) | Sliding window + seen set (rep of `LongestUniqueSubstring`) | 15 min | | | Same skeleton on a `List<string>`: `.Count`, return `GetRange(bestStart, best)` (start + length, like `Substring`) |
 | `LongestSubstringKDistinct.LengthOfLongest` (medium) | Sliding window + frequency count | 20 min | | | LATER (after the 3 reps). Set → `Dictionary<char,int>`; add first, then shrink while `Count > k`; remove a key when its count hits 0 |
-| `GroupAnagrams.Group` (medium) | Grouping with a Dictionary | 15 min | | | |
+| `GroupAnagrams.Group` (medium) | Grouping with a Dictionary | 15 min | | ✅ (after reference) | Result type is `List<IList<string>>`, not `List<List<string>>`. No HashSet/while: one loop, key = sorted letters, `ContainsKey` -> new list -> `Add` |
+| `GroupAnagramNames.Group` (medium) | Grouping with a Dictionary (rep 1 of `GroupAnagrams`) | 15 min | | | Same skeleton on a `List<string>` |
+| `GroupAnagramWords.Group` (medium) | Grouping with a Dictionary (rep 2 of `GroupAnagrams`) | 15 min | | | Same skeleton, `Split(' ')` first |
+| `GroupDigitAnagrams.Group` (medium) | Grouping with a Dictionary (rep 3 of `GroupAnagrams`) | 15 min | | | Same skeleton on `int[]`: key = sorted digits (`ToString()`), values are `int` |
+| `GroupAnagramNicknames.Group` (medium) | Grouping with a Dictionary (rep 4 of `GroupAnagrams`) | 15 min | | | Same skeleton on `List<Person>`, word = `person.Name` |
+| `GroupAnagramPeople.Group` (medium) | Grouping with a Dictionary (rep 5 of `GroupAnagrams`) | 15 min | | | Same skeleton, groups hold the `Person`; key still from `person.Name` |
 | `AssignCookies.MaxContentChildren` (easy) | Greedy: sort + two pointers | 15 min | | | Step back from `ContainerWithMostWater` to learn greedy on a simpler problem |
 | `BoatsToSavePeople.MinBoats` (medium) | Greedy: sort + opposite-end pointers | 15 min | | | Second round of "decide which pointer moves", like `MaxArea` |
 | `EmailGenerator.Generate` (hard) | Frequency count (repeat number) + string parsing | 60 → 30 min | 90 min | ✅ 6/10 | Needed help 3 times; see "Common mistakes" in the Seen set section. Counter: in the dictionary? yes -> add 1, no -> put 1. Count 1 = no number, 2+ = add it |
@@ -304,7 +309,7 @@ and `ContainerWithMostWater` → `TrappingRainWater`
 and `IsSumPairEqualToTarget` (Samples) + `Sample2Refactor` → `ThreeSum` → `ThreeSumClosest`.
 
 Seen set / frequency count:
-`UniqueCharacters` → `FirstUniqueCharacter` → `ValidAnagram` → `RansomNote` → `LongestSubstringWithoutRepeating` → reps with the identical skeleton: `LongestUniqueNumbers` → `LongestUniqueWords` → `LongestUniqueSubstring` → `LongestUniqueSongs` → `MaximumUniqueSubarraySum` → `MaximumSumDistinctSubarrayOfLengthK` → (later) `LongestSubstringKDistinct` → `GroupAnagrams`
+`UniqueCharacters` → `FirstUniqueCharacter` → `ValidAnagram` → `RansomNote` → `LongestSubstringWithoutRepeating` → reps with the identical skeleton: `LongestUniqueNumbers` → `LongestUniqueWords` → `LongestUniqueSubstring` → `LongestUniqueSongs` → `MaximumUniqueSubarraySum` → `MaximumSumDistinctSubarrayOfLengthK` → (later) `LongestSubstringKDistinct` → `GroupAnagrams` → reps with the identical skeleton: `GroupAnagramNames` → `GroupAnagramWords` → `GroupDigitAnagrams` → `GroupAnagramNicknames` → `GroupAnagramPeople`
 → `EmailGenerator` → `UsernameGenerator` (hard, ~1 hour each).
 
 Greedy (sort, then take the best local choice and never undo it):

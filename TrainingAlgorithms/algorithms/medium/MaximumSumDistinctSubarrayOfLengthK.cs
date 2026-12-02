@@ -58,7 +58,35 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public int MaxSum(int[] numbers, int k)
         {
-            throw new NotImplementedException();
+          if (numbers == null || numbers.Length == 0)
+                return 0;
+
+          if (numbers.Length < k)
+                return 0;
+
+          HashSet<int> window = new HashSet<int>();
+          int max = 0;
+          int left = 0;
+          int sum = 0;
+
+            for (int right = 0; right < numbers.Length; right++) {
+
+                while (window.Contains(numbers[right]) || right - left == k)
+                {
+                    window.Remove(numbers[left]);
+                    sum -= numbers[left];
+                    left++;                   
+                }
+
+                window.Add(numbers[right]);
+                sum += numbers[right];
+
+                if (right - left + 1 == k &&  sum > max) {
+                    max = sum;                  
+                }
+            }
+
+            return max;
         }
     }
 }

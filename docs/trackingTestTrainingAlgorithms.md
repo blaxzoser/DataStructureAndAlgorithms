@@ -43,7 +43,7 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | 8 | `ValidPalindromeOneDeletion.CanBePalindrome` | [ValidPalindromeOneDeletionTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromeOneDeletionTest.cs) | (15) | | | |
 | 9 | `ContainerWithMostWater.MaxArea` | [ContainerWithMostWaterTest.cs](../TestTrainingAlgorithms/algorithms/medium/ContainerWithMostWaterTest.cs) | (15) | | | |
 | 17 | `LongestSubstringWithoutRepeating.LengthOfLongest` | [LongestSubstringWithoutRepeatingTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestSubstringWithoutRepeatingTest.cs) | (15) | | | |
-| 18 | `GroupAnagrams.Group` | [GroupAnagramsTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramsTest.cs) | (15) | | | |
+| 18 | `GroupAnagrams.Group` | [GroupAnagramsTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramsTest.cs) | (15) | 2026-12-01 | ✅ | 8/8 pass, solved after seeing the `GroupRefactor` reference. First try didn't compile: `return new List<List<string>>()` (must be `List<IList<string>>`), no final `return`, and a `HashSet` + `while` from the seen-set pattern that crashes on `""`/past the end. Re-do it from memory with reps #32-#36 |
 | 20 | `BoatsToSavePeople.MinBoats` | [BoatsToSavePeopleTest.cs](../TestTrainingAlgorithms/algorithms/medium/BoatsToSavePeopleTest.cs) | (15) | | | Practice for `ContainerWithMostWater`: sort + two pointers, the heaviest always boards, the lightest only if it fits |
 | 24 | `ThreeSumClosest.FindClosestSum` | [ThreeSumClosestTest.cs](../TestTrainingAlgorithms/algorithms/medium/ThreeSumClosestTest.cs) | (30) | | | Second round of `ThreeSum`: sort + fix one + two pointers, but return the sum closest to a target. No duplicate skipping; keep one `best` variable, start it with the first 3 sorted numbers |
 | 25 | `MaximumUniqueSubarraySum.MaxSum` | [MaximumUniqueSubarraySumTest.cs](../TestTrainingAlgorithms/algorithms/medium/MaximumUniqueSubarraySumTest.cs) | 20 min (15) | 2026-11-24 | ❌ | **Score 4/10**, 2 of 10 tests pass (only `[]` and `[5]`, thanks to the early returns); 7 throw `IndexOutOfRange`, `null` throws `NullReference`. Right pieces (HashSet, left/right, sum, best, shrink `while`, `Math.Max`) but **left and right swapped**: the shrink loop did `right++` (should be `left++`), `Add(numbers[left])` (should be `[right]`), and the outer loop did `left++` (use `for (right...)`). Also: `null` check after `.Length` again; `sum =+ x` is `sum = +x` (use `+=`); re-summing the window with a loop is O(n²) and had the wrong bound (`i < size`): keep a running sum, `+=` on enter, `-=` on leave. Extra `Length == 1` check again. Fixed version given in chat, to re-type |
@@ -53,6 +53,11 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | 29 | `LongestUniqueWords.LengthOfLongest` | [LongestUniqueWordsTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueWordsTest.cs) | (10-15) | | | Rep 2 of `LengthOfLongest`, identical skeleton. Only change: `Split(' ')` first, then loop over words |
 | 30 | `LongestUniqueSubstring.Find` | [LongestUniqueSubstringTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueSubstringTest.cs) | (15) | 2026-11-30 | ❌ | Rep 3 of `LengthOfLongest`, identical skeleton. Only change: return the substring (`bestStart` + `Substring(start, length)`), `>` so the first one wins. Try 1 (7/10): loop driven by `left`, `if (!Contains)` with no Remove, built the answer from the HashSet (no order, current window not best). Try 2 (0/8): skeleton right but last line `left++` instead of `right++` → crash. Fixed with help. **`right++` is ALWAYS the last line; `left` moves ONLY in the shrink loop** |
 | 31 | `LongestUniqueSongs.Find` | [LongestUniqueSongsTest.cs](../TestTrainingAlgorithms/algorithms/medium/LongestUniqueSongsTest.cs) | (15) | | | Rep of `LongestUniqueSubstring.Find`, identical skeleton. Only change: `string` -> `List<string>` (`.Count`, `songs[right]`), return `songs.GetRange(bestStart, best)` instead of `Substring` (same start + length) |
+| 32 | `GroupAnagramNames.Group` | [GroupAnagramNamesTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramNamesTest.cs) | (15) | | | Rep 1 of `GroupAnagrams.Group`, identical skeleton. Only change: `string[]` -> `List<string>` (`.Count` in the guard) |
+| 33 | `GroupAnagramWords.Group` | [GroupAnagramWordsTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramWordsTest.cs) | (15) | | | Rep 2 of `GroupAnagrams.Group`, identical skeleton. Only change: `string sentence`, `Split(' ')` after the guard |
+| 34 | `GroupDigitAnagrams.Group` | [GroupDigitAnagramsTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupDigitAnagramsTest.cs) | (15) | | | Rep 3 of `GroupAnagrams.Group`, identical skeleton. Only change: `int[]`, groups hold `int` (`Dictionary<string, List<int>>`), letters = `number.ToString()` digits |
+| 35 | `GroupAnagramNicknames.Group` | [GroupAnagramNicknamesTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramNicknamesTest.cs) | (15) | | | Rep 4 of `GroupAnagrams.Group`, identical skeleton. Only change: `List<Person>`, the word is `person.Name` |
+| 36 | `GroupAnagramPeople.Group` | [GroupAnagramPeopleTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramPeopleTest.cs) | (15) | | | Rep 5 of `GroupAnagrams.Group`, identical skeleton. Only change: `List<Person>`, groups hold the `Person` (`Dictionary<string, List<Person>>`), key from `person.Name` |
 
 ## Hard
 
@@ -71,6 +76,6 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | Level | Total | ✅ | ❌ | Pending |
 |---|---|---|---|---|
 | Easy | 13 | 8 | 2 | 3 |
-| Medium | 13 | 1 | 2 | 10 |
+| Medium | 18 | 2 | 2 | 14 |
 | Hard | 5 | 1 | 0 | 4 |
-| **All** | **31** | **10** | **4** | **17** |
+| **All** | **36** | **11** | **4** | **21** |

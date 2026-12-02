@@ -58,7 +58,32 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public List<string> Find(List<string> songs)
         {
-            throw new NotImplementedException();
+            if(songs == null || songs.Count == 0) 
+                return new List<string>();
+
+            List<string> memory = new List<string>();
+            int left = 0;
+            int maxSize = 0;
+            int bestStart = 0;
+
+            for (int right = 0; right < songs.Count; right++)
+            {
+                while (memory.Contains(songs[right]))
+                {
+                    memory.Remove(songs[left]);
+                    left++;
+                }
+
+                memory.Add(songs[right]);
+
+                int size = right - left +1;
+                if(size > maxSize) { 
+                    maxSize = size;
+                    bestStart = left;
+                }
+                
+            }
+           return songs.GetRange(bestStart, maxSize);
         }
     }
 }

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.InteropServices;
 
 namespace TrainingAlgorithms.algorithms.medium
 {
@@ -48,7 +50,63 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public IList<IList<string>> Group(string[] words)
         {
-            throw new NotImplementedException();
+            var result = new List<IList<string>>();
+            if (words == null || words.Length == 0)
+                return result;
+
+            var groups = new Dictionary<string, List<string>>();
+            for (int i = 0; i < words.Length; i++) {
+                // 1. key = letters sorted: "tea" -> "aet"
+                char[] chars = words[i].ToCharArray();
+                Array.Sort(chars);
+                string key = new string(chars);
+
+                if (!groups.ContainsKey(key))
+                    groups[key] = new List<string>();
+
+                groups[key].Add(words[i]);
+            }
+
+            // 4. every group is one answer
+            foreach (List<string> group in groups.Values)
+                result.Add(group);
+
+            return result;
+        }
+
+        // ========================================================================
+        // REFERENCE SOLUTION (compare with your Group above)
+        // ========================================================================
+        // Same loop over the words. The only new thing compared with ValidAnagram:
+        // the sorted letters become a KEY in a Dictionary instead of being
+        // compared with one other word.
+        public IList<IList<string>> GroupRefactor(string[] words)
+        {
+            var result = new List<IList<string>>();     // IList<string> inside, not List<string>
+            if (words == null || words.Length == 0)
+                return result;
+
+            var groups = new Dictionary<string, List<string>>();
+            foreach (string word in words)
+            {
+                // 1. key = letters sorted: "tea" -> "aet"
+                char[] chars = word.ToCharArray();
+                Array.Sort(chars);
+                string key = new string(chars);
+
+                // 2. first time we see this key -> new empty group
+                if (!groups.ContainsKey(key))
+                    groups[key] = new List<string>();
+
+                // 3. put the word in its group
+                groups[key].Add(word);
+            }
+
+            // 4. every group is one answer
+            foreach (List<string> group in groups.Values)
+                result.Add(group);
+
+            return result;
         }
     }
 }

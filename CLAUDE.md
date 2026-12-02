@@ -38,7 +38,7 @@ reference solution in a separate method (e.g. `Sample1Refactor`) next to theirs.
 Current `TrainingAlgorithms` exercises, by pattern family:
 - Two pointers
   - easy: `Palindrome` (+ `Sample1Refactor`/`Sample2Refactor` reference solutions), `ReverseOnlyLetters`, `ReverseVowels`
-  - medium: `ValidPalindromeOneDeletion`, `ContainerWithMostWater`
+  - medium: `ValidPalindromeOneDeletion` + reps with the identical skeleton `ValidPalindromeChars` (char[]), `ValidPalindromeNumbers` (int[]), `ValidPalindromeNumberList` (List<int>), `ValidPalindromeWords` (sentence, Split), `ValidPalindromePeople` (List<Person>, compare Name), `ContainerWithMostWater`
   - hard: `ValidPalindromeSkipAndDelete`, `TrappingRainWater`, `ThreeSum` (sort + fix one + two pointers, unique triplets)
 - Seen set / frequency count (worked LINQ/sort versions live in `Samples/questions/arraysAndStrings` and `Samples/questions/lambdas/StringProblems.cs`)
   - easy: `UniqueCharacters` (`IsUnique` + `IsUniqueNoExtraSpace`), `FirstUniqueCharacter`, `ValidAnagram`, `RansomNote`

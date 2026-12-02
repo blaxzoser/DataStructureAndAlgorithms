@@ -58,6 +58,11 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | 34 | `GroupDigitAnagrams.Group` | [GroupDigitAnagramsTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupDigitAnagramsTest.cs) | (15) | | | Rep 3 of `GroupAnagrams.Group`, identical skeleton. Only change: `int[]`, groups hold `int` (`Dictionary<string, List<int>>`), letters = `number.ToString()` digits |
 | 35 | `GroupAnagramNicknames.Group` | [GroupAnagramNicknamesTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramNicknamesTest.cs) | (15) | | | Rep 4 of `GroupAnagrams.Group`, identical skeleton. Only change: `List<Person>`, the word is `person.Name` |
 | 36 | `GroupAnagramPeople.Group` | [GroupAnagramPeopleTest.cs](../TestTrainingAlgorithms/algorithms/medium/GroupAnagramPeopleTest.cs) | (15) | | | Rep 5 of `GroupAnagrams.Group`, identical skeleton. Only change: `List<Person>`, groups hold the `Person` (`Dictionary<string, List<Person>>`), key from `person.Name` |
+| 37 | `ValidPalindromeChars.CanBePalindrome` | [ValidPalindromeCharsTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromeCharsTest.cs) | (15) | | | Rep 1 of `ValidPalindromeOneDeletion.CanBePalindrome`, identical skeleton. Only change: `string` -> `char[]`. Helper `IsPalindrome(chars, left, right)`; on the FIRST mismatch return the helper for skip-left OR skip-right (no counter, don't move both pointers) |
+| 38 | `ValidPalindromeNumbers.CanBePalindrome` | [ValidPalindromeNumbersTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromeNumbersTest.cs) | (15) | | | Rep 2 of `ValidPalindromeOneDeletion.CanBePalindrome`, identical skeleton. Only change: `string` -> `int[]` |
+| 39 | `ValidPalindromeNumberList.CanBePalindrome` | [ValidPalindromeNumberListTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromeNumberListTest.cs) | (15) | | | Rep 3 of `ValidPalindromeOneDeletion.CanBePalindrome`, identical skeleton. Only change: `string` -> `List<int>` (`.Count` instead of `.Length`, skip a cell, never `RemoveAt`) |
+| 40 | `ValidPalindromeWords.CanBePalindrome` | [ValidPalindromeWordsTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromeWordsTest.cs) | (15) | | | Rep 4 of `ValidPalindromeOneDeletion.CanBePalindrome`, identical skeleton. Only change: `string sentence`, `Split(' ')` after the guard, cells are words |
+| 41 | `ValidPalindromePeople.CanBePalindrome` | [ValidPalindromePeopleTest.cs](../TestTrainingAlgorithms/algorithms/medium/ValidPalindromePeopleTest.cs) | (15) | | | Rep 5 of `ValidPalindromeOneDeletion.CanBePalindrome`, identical skeleton. Only change: `List<Person>`, compare `people[i].Name` (also in the helper) |
 
 ## Hard
 
@@ -76,6 +81,6 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | Level | Total | ✅ | ❌ | Pending |
 |---|---|---|---|---|
 | Easy | 13 | 8 | 2 | 3 |
-| Medium | 18 | 2 | 2 | 14 |
+| Medium | 23 | 2 | 2 | 19 |
 | Hard | 5 | 1 | 0 | 4 |
-| **All** | **36** | **11** | **4** | **21** |
+| **All** | **41** | **11** | **4** | **26** |

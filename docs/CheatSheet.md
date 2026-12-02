@@ -274,6 +274,11 @@ reversed = reversed * 10 + lastDigit; // 12   -> 123
 | `ReverseOnlyLetters.Reverse` | Two Pointers + Skip + Swap | 15 min | 40 min | ✅ | if/else if missed the "both symbols" case (hang); use the 2 inner whiles |
 | `ReverseVowels.Reverse` (easy) | Two Pointers + Skip + Swap | 15 min | 20 min | ✅ | Loop from memory (40 → 20 min). `char[].ToString()` gives "System.Char[]": use `new string(chars)`. Don't `ToLower()` the input, only the check |
 | `ValidPalindromeOneDeletion.CanBePalindrome` (medium) | Two Pointers + one deletion | 15 min | | | |
+| `ValidPalindromeChars.CanBePalindrome` (medium) | Two Pointers + one deletion (rep 1) | 15 min | | | Same skeleton on `char[]`. First mismatch: `return IsPalindrome(skip left) \|\| IsPalindrome(skip right)`, no counter |
+| `ValidPalindromeNumbers.CanBePalindrome` (medium) | Two Pointers + one deletion (rep 2) | 15 min | | | Same skeleton on `int[]` |
+| `ValidPalindromeNumberList.CanBePalindrome` (medium) | Two Pointers + one deletion (rep 3) | 15 min | | | Same skeleton on `List<int>` (`.Count`) |
+| `ValidPalindromeWords.CanBePalindrome` (medium) | Two Pointers + one deletion (rep 4) | 15 min | | | Same skeleton, `Split(' ')` first, cells are words |
+| `ValidPalindromePeople.CanBePalindrome` (medium) | Two Pointers + one deletion (rep 5) | 15 min | | | Same skeleton on `List<Person>`, compare `.Name` |
 | `ContainerWithMostWater.MaxArea` (medium) | Two Pointers, move the shorter side | 15 min | | | |
 | `ValidPalindromeSkipAndDelete.CanBeValidPalindrome` (hard) | Two Pointers + Skip + one deletion | 15 min | | | |
 | `TrappingRainWater.Trap` (hard) | Two Pointers, move the shorter side + side max | 15 min | | | |
@@ -304,7 +309,7 @@ reversed = reversed * 10 + lastDigit; // 12   -> 123
 | `UsernameGenerator.Generate` (hard) | Seen set + Dictionary "next number to try" | 60 min | | | Practice for `EmailGenerator`: taken usernames mean count + 1 isn't enough, loop to the smallest free number |
 
 **Suggested order** (each one reuses the one before it):
-`ReverseOnlyLetters` → `ReverseVowels` → `ValidPalindromeOneDeletion` → `ValidPalindromeSkipAndDelete`
+`ReverseOnlyLetters` → `ReverseVowels` → `ValidPalindromeOneDeletion` → reps with the identical skeleton: `ValidPalindromeChars` → `ValidPalindromeNumbers` → `ValidPalindromeNumberList` → `ValidPalindromeWords` → `ValidPalindromePeople` → `ValidPalindromeSkipAndDelete`
 and `ContainerWithMostWater` → `TrappingRainWater`
 and `IsSumPairEqualToTarget` (Samples) + `Sample2Refactor` → `ThreeSum` → `ThreeSumClosest`.
 

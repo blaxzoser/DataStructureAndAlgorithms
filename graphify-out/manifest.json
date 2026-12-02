@@ -516,9 +516,9 @@
     "semantic_hash": "6f45d50a5a5b18a7db5bb52bfd719654"
   },
   "docs/CheatSheet.md": {
-    "mtime": 1796079136.9193027,
-    "seen": 1796079147.5301666,
-    "ast_hash": "80aa28b649c915d792825126fac3454a",
+    "mtime": 1796177425.7110076,
+    "seen": 1796177436.5240245,
+    "ast_hash": "07e1e35463cfda3bf619d43499ed99d5",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/easy/ReverseVowelsTest.cs": {
@@ -576,9 +576,9 @@
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/ValidPalindromeOneDeletion.cs": {
-    "mtime": 1792886648.74302,
-    "seen": 1792886672.8654435,
-    "ast_hash": "2709d05504df030b3233651c1b1238ba",
+    "mtime": 1796177219.0966227,
+    "seen": 1796177436.5239856,
+    "ast_hash": "211e70e08f09c19d15381a5ccc712f36",
     "semantic_hash": ""
   },
   "README.md": {
@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "docs/trackingTestTrainingAlgorithms.md": {
-    "mtime": 1796079136.8968837,
-    "seen": 1796079147.530174,
-    "ast_hash": "689d3e2478381ff2a1c3d891b2271fb0",
+    "mtime": 1796177425.1004,
+    "seen": 1796177436.5240288,
+    "ast_hash": "3c0302d07fc9b4f7826b2b6b6813e899",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/easy/FirstUniqueCharacterTest.cs": {
@@ -654,9 +654,9 @@
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/GroupAnagrams.cs": {
-    "mtime": 1796174262.333184,
-    "seen": 1796174280.1181366,
-    "ast_hash": "804c8e2d897aa69da4528f23ac6c2025",
+    "mtime": 1796174827.1988342,
+    "seen": 1796177436.5239577,
+    "ast_hash": "addd0d6a441f1f40bed093533d1ba341",
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/LongestSubstringWithoutRepeating.cs": {
@@ -816,9 +816,9 @@
     "semantic_hash": ""
   },
   "TwoPointersAndSlidingWindow.md": {
-    "mtime": 1796079151.8385322,
-    "seen": 1796174280.1182334,
-    "ast_hash": "2b6cb1412ae322278ae0d639ddedf143",
+    "mtime": 1796177426.1535482,
+    "seen": 1796177436.5240228,
+    "ast_hash": "8c4cffabfe1bdbc49df86a372f6d28dd",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/medium/LongestUniqueNumbersTest.cs": {
@@ -867,6 +867,132 @@
     "mtime": 1796164608.2328863,
     "seen": 1796174280.1181517,
     "ast_hash": "6832caf8fd27b395b878a960d06f72cb",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/GroupAnagramNamesTest.cs": {
+    "mtime": 1796174797.3207057,
+    "seen": 1796177436.523803,
+    "ast_hash": "313aa09c459891fb3e61ab0c10f04232",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/GroupAnagramNicknamesTest.cs": {
+    "mtime": 1796174798.603322,
+    "seen": 1796177436.5238054,
+    "ast_hash": "5d2aef245e08d1f1e6c4a7de4569d9e1",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/GroupAnagramPeopleTest.cs": {
+    "mtime": 1796174798.9956222,
+    "seen": 1796177436.5238075,
+    "ast_hash": "dc1417578640b6f58c52ba53b0280695",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/GroupAnagramWordsTest.cs": {
+    "mtime": 1796174797.7786539,
+    "seen": 1796177436.5238092,
+    "ast_hash": "b251a8ada9ed5e943bf784496749603f",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/GroupDigitAnagramsTest.cs": {
+    "mtime": 1796174798.2093203,
+    "seen": 1796177436.5238135,
+    "ast_hash": "602772d18131f466d615fd584856d57d",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/ValidPalindromeCharsTest.cs": {
+    "mtime": 1796177332.5079749,
+    "seen": 1796177436.5238345,
+    "ast_hash": "fda7e588a63dff6a87c462090cf5052f",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/ValidPalindromeNumberListTest.cs": {
+    "mtime": 1796177332.918002,
+    "seen": 1796177436.523836,
+    "ast_hash": "b7a1898e5736e61c83cee7f78d3c2c53",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/ValidPalindromeNumbersTest.cs": {
+    "mtime": 1796177332.7600045,
+    "seen": 1796177436.5238378,
+    "ast_hash": "99f7230e5a18793e328159f10bc88fc2",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/ValidPalindromePeopleTest.cs": {
+    "mtime": 1796177333.4774983,
+    "seen": 1796177436.5238414,
+    "ast_hash": "f34234f1ace1d8cd085eb1373a3cdeff",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/medium/ValidPalindromeWordsTest.cs": {
+    "mtime": 1796177333.2049448,
+    "seen": 1796177436.5238428,
+    "ast_hash": "fe0069891a49c5ea6bb170ab71756add",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/POCOS/Person.cs": {
+    "mtime": 1796174759.718929,
+    "seen": 1796177436.5239134,
+    "ast_hash": "b4dcde3de5db954b3f3dbf67dd99f35a",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/GroupAnagramNames.cs": {
+    "mtime": 1796174827.2634463,
+    "seen": 1796177436.5239506,
+    "ast_hash": "c40b1287ff994c86e75782690529f082",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/GroupAnagramNicknames.cs": {
+    "mtime": 1796174827.4264455,
+    "seen": 1796177436.5239525,
+    "ast_hash": "eb7eba03eaaf1776a8cfc782eb243004",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/GroupAnagramPeople.cs": {
+    "mtime": 1796174827.4864671,
+    "seen": 1796177436.5239542,
+    "ast_hash": "f9e7847f2f130e6cb6332c09a1a3536a",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/GroupAnagramWords.cs": {
+    "mtime": 1796174827.3204494,
+    "seen": 1796177436.5239558,
+    "ast_hash": "72204310ced2c808deef61022634cec3",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/GroupDigitAnagrams.cs": {
+    "mtime": 1796174827.3744516,
+    "seen": 1796177436.5239596,
+    "ast_hash": "7e118053f4bd53cb257edee1c0b91219",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/ValidPalindromeChars.cs": {
+    "mtime": 1796177372.2694986,
+    "seen": 1796177436.5239804,
+    "ast_hash": "88dcd7c1ba9772db4be5d469f6b99245",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/ValidPalindromeNumberList.cs": {
+    "mtime": 1796177372.3416,
+    "seen": 1796177436.523982,
+    "ast_hash": "a9b0093c122f5faa6efb01edcf9a4530",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/ValidPalindromeNumbers.cs": {
+    "mtime": 1796177372.3060951,
+    "seen": 1796177436.5239837,
+    "ast_hash": "f2fee7cf8f3e53891f5ea733ce5db293",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/ValidPalindromePeople.cs": {
+    "mtime": 1796177372.4182646,
+    "seen": 1796177436.5239873,
+    "ast_hash": "5bf8016a970189f07173e31205c6d2d7",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/medium/ValidPalindromeWords.cs": {
+    "mtime": 1796177372.3793917,
+    "seen": 1796177436.5239887,
+    "ast_hash": "98d5cb2ab523d5f631c2ca3c3716822a",
     "semantic_hash": ""
   }
 }

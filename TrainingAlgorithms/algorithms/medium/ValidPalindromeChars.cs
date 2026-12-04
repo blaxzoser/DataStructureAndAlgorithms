@@ -47,7 +47,38 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public bool CanBePalindrome(char[] chars)
         {
-            throw new NotImplementedException();
+            if (chars == null)
+                return false;
+
+            if (chars.Length <= 2)
+                return true;
+
+           int right = chars.Length - 1;
+           int left = 0;
+           while (left < right) {
+
+                if (chars[left] != chars[right]) { 
+                    return isPalindrome(chars, left + 1, right)   // skip left
+                        || isPalindrome(chars, left, right - 1);  // skip right   
+                }
+                left++;
+                right--;
+           }
+
+           return true;
         }
+
+        public static bool isPalindrome(char[] chars,int left, int right) {
+            while (left < right)
+            {
+                if (chars[left] != chars[right]) return false;
+
+                left++;
+                right--;
+            }
+
+            return true;
+        }
+
     }
 }

@@ -50,7 +50,37 @@ namespace TrainingAlgorithms.algorithms.medium
         // ========================================================================
         public bool CanBePalindrome(List<int> numbers)
         {
-            throw new NotImplementedException();
+            if (numbers == null) return false;
+
+            if (numbers.Count == 0) return true;
+
+            int right = numbers.Count - 1;
+            int left = 0;
+
+            while (left < right) {
+
+                if (numbers[left] != numbers[right]) {
+                    return IsPalindromo(numbers,left+1,right) || IsPalindromo(numbers, left, right-1);
+                }
+                right--;
+                left++;
+            }
+
+            return true;
         }
+
+        private static bool IsPalindromo(List<int> numbers, int left, int right) {
+            while (left < right)
+            { 
+                if(numbers[left] != numbers[right]) { return false; }
+                left++;
+                right--;
+            }
+            return true;
+        }
+
+
+
+
     }
 }

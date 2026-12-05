@@ -159,6 +159,25 @@ for (int right = 0; right < n; right++)      // right ALWAYS moves: a[right] wan
 
 ---
 
+### Group window (jump `left`)
+
+**Use it when:** you handle **groups of equal neighbours**. Nothing is removed one by one: `start = end`.
+
+```csharp
+int start = 0;
+while (start < n)
+{
+    int end = start;
+    while (end < n && a[end] == a[start]) end++;
+    // size = end - start
+    start = end;
+}
+```
+
+**Seen in:** `StringCompression` (+ reps `CompressChars`, `CompressNumbers`, `CompressNumberList`, `CompressWordList`, `CompressWords`)
+
+---
+
 ## 4. Tricky cases
 
 - Not every two-pointer problem has the skip whiles: `ContainerWithMostWater` and `BoatsToSavePeople` use one `if/else` (2d).

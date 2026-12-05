@@ -183,6 +183,25 @@ Both use `left` and `right`. The difference is **what you look at**:
 - Tricky case: same direction but **not** a window (`RemoveDuplicates`: slow pointer writes, fast pointer reads). No summary of the range = not a window.
 - **One line:** two pointers look at 2 cells; a sliding window looks at all the cells between them, keeping a running summary as `right` adds and `left` removes.
 
+### Group window (two pointers, same direction)
+
+**Use it when:** you handle **groups of equal neighbours** (compression, runs).
+
+```csharp
+int start = 0;
+while (start < n)
+{
+    int end = start;
+    while (end < n && a[end] == a[start]) end++;
+    // group = [start .. end-1], size = end - start
+    start = end;
+}
+```
+
+- Time **O(n)**: `end` visits each cell once.
+
+**Seen in:** `StringCompression` (+ reps `CompressChars`, `CompressNumbers`, `CompressNumberList`, `CompressWordList`, `CompressWords`)
+
 ### Digit manipulation (numbers without strings)
 
 **Use it when:** the problem is about the digits of a number (reverse it,
@@ -307,6 +326,12 @@ reversed = reversed * 10 + lastDigit; // 12   -> 123
 | `BoatsToSavePeople.MinBoats` (medium) | Greedy: sort + opposite-end pointers | 15 min | | | Second round of "decide which pointer moves", like `MaxArea` |
 | `EmailGenerator.Generate` (hard) | Frequency count (repeat number) + string parsing | 60 → 30 min | 90 min | ✅ 6/10 | Needed help 3 times; see "Common mistakes" in the Seen set section. Counter: in the dictionary? yes -> add 1, no -> put 1. Count 1 = no number, 2+ = add it |
 | `UsernameGenerator.Generate` (hard) | Seen set + Dictionary "next number to try" | 60 min | | | Practice for `EmailGenerator`: taken usernames mean count + 1 isn't enough, loop to the smallest free number |
+| `StringCompression.Compress` (easy) | Two pointers, group window | 15 min | | | base: `string`, group window `start`/`end` |
+| `CompressChars.Compress` (easy) | Two pointers, group window (rep 1) | 15 min | | | `char[]` |
+| `CompressNumbers.Compress` (easy) | Two pointers, group window (rep 2) | 15 min | | | `int[]` |
+| `CompressNumberList.Compress` (easy) | Two pointers, group window (rep 3) | 15 min | | | `List<int>` (`.Count`) |
+| `CompressWordList.Compress` (easy) | Two pointers, group window (rep 4) | 15 min | | | `List<string>` (`.Count`) |
+| `CompressWords.Compress` (easy) | Two pointers, group window (rep 5) | 15 min | | | sentence + `Split(' ')` |
 
 **Suggested order** (each one reuses the one before it):
 `ReverseOnlyLetters` → `ReverseVowels` → `ValidPalindromeOneDeletion` → reps with the identical skeleton: `ValidPalindromeChars` → `ValidPalindromeNumbers` → `ValidPalindromeNumberList` → `ValidPalindromeWords` → `ValidPalindromePeople` → `ValidPalindromeSkipAndDelete`
@@ -316,6 +341,9 @@ and `IsSumPairEqualToTarget` (Samples) + `Sample2Refactor` → `ThreeSum` → `T
 Seen set / frequency count:
 `UniqueCharacters` → `FirstUniqueCharacter` → `ValidAnagram` → `RansomNote` → `LongestSubstringWithoutRepeating` → reps with the identical skeleton: `LongestUniqueNumbers` → `LongestUniqueWords` → `LongestUniqueSubstring` → `LongestUniqueSongs` → `MaximumUniqueSubarraySum` → `MaximumSumDistinctSubarrayOfLengthK` → (later) `LongestSubstringKDistinct` → `GroupAnagrams` → reps with the identical skeleton: `GroupAnagramNames` → `GroupAnagramWords` → `GroupDigitAnagrams` → `GroupAnagramNicknames` → `GroupAnagramPeople`
 → `EmailGenerator` → `UsernameGenerator` (hard, ~1 hour each).
+
+Group window (`start` / `end`):
+`StringCompression` → `CompressChars` → `CompressNumbers` → `CompressNumberList` → `CompressWordList` → `CompressWords` (all reps keep the same skeleton).
 
 Greedy (sort, then take the best local choice and never undo it):
 `AssignCookies` → `BoatsToSavePeople` → back to `ContainerWithMostWater` → `TrappingRainWater`.

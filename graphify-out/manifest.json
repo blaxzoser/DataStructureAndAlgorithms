@@ -444,8 +444,8 @@
     "semantic_hash": "63f64d3b772ae7e4966ac02355afd2d3"
   },
   "TrainingAlgorithms/algorithms/easy/Palindrome.cs": {
-    "mtime": 1795563372.4499714,
-    "seen": 1795563562.0111477,
+    "mtime": 1796177488.0878947,
+    "seen": 1796432225.2103975,
     "ast_hash": "7953b3afb98571e74faab81c5b0624eb",
     "semantic_hash": ""
   },
@@ -516,9 +516,9 @@
     "semantic_hash": "6f45d50a5a5b18a7db5bb52bfd719654"
   },
   "docs/CheatSheet.md": {
-    "mtime": 1796177425.7110076,
-    "seen": 1796177436.5240245,
-    "ast_hash": "07e1e35463cfda3bf619d43499ed99d5",
+    "mtime": 1796432216.962148,
+    "seen": 1796432225.2104895,
+    "ast_hash": "15978b3cba95cbca6ac8c39c706ec2cc",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/easy/ReverseVowelsTest.cs": {
@@ -576,8 +576,8 @@
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/ValidPalindromeOneDeletion.cs": {
-    "mtime": 1796177219.0966227,
-    "seen": 1796177436.5239856,
+    "mtime": 1796177477.484698,
+    "seen": 1796432225.2104568,
     "ast_hash": "211e70e08f09c19d15381a5ccc712f36",
     "semantic_hash": ""
   },
@@ -588,9 +588,9 @@
     "semantic_hash": ""
   },
   "docs/trackingTestTrainingAlgorithms.md": {
-    "mtime": 1796177425.1004,
-    "seen": 1796177436.5240288,
-    "ast_hash": "3c0302d07fc9b4f7826b2b6b6813e899",
+    "mtime": 1796432216.9317331,
+    "seen": 1796432225.2104928,
+    "ast_hash": "5480b0674640a42cd15441c982577f9a",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/easy/FirstUniqueCharacterTest.cs": {
@@ -816,9 +816,9 @@
     "semantic_hash": ""
   },
   "TwoPointersAndSlidingWindow.md": {
-    "mtime": 1796177426.1535482,
-    "seen": 1796177436.5240228,
-    "ast_hash": "8c4cffabfe1bdbc49df86a372f6d28dd",
+    "mtime": 1796432216.963091,
+    "seen": 1796432225.210488,
+    "ast_hash": "481f7744dd0713911135e910245fedf9",
     "semantic_hash": ""
   },
   "TestTrainingAlgorithms/algorithms/medium/LongestUniqueNumbersTest.cs": {
@@ -966,15 +966,15 @@
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/ValidPalindromeChars.cs": {
-    "mtime": 1796177372.2694986,
-    "seen": 1796177436.5239804,
-    "ast_hash": "88dcd7c1ba9772db4be5d469f6b99245",
+    "mtime": 1796413803.4845655,
+    "seen": 1796432225.210452,
+    "ast_hash": "196a8a7e652cde258844e38de2036493",
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/ValidPalindromeNumberList.cs": {
-    "mtime": 1796177372.3416,
-    "seen": 1796177436.523982,
-    "ast_hash": "a9b0093c122f5faa6efb01edcf9a4530",
+    "mtime": 1796414388.9145677,
+    "seen": 1796432225.2104535,
+    "ast_hash": "c79a60e3b916fa8b7796284e4381a5a9",
     "semantic_hash": ""
   },
   "TrainingAlgorithms/algorithms/medium/ValidPalindromeNumbers.cs": {
@@ -993,6 +993,78 @@
     "mtime": 1796177372.3793917,
     "seen": 1796177436.5239887,
     "ast_hash": "98d5cb2ab523d5f631c2ca3c3716822a",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/CompressCharsTest.cs": {
+    "mtime": 1796432200.295367,
+    "seen": 1796432225.210242,
+    "ast_hash": "dbc5c4544738b00d0f32ec7ade444af5",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/CompressNumberListTest.cs": {
+    "mtime": 1796432200.2973657,
+    "seen": 1796432225.2102451,
+    "ast_hash": "cc075808165b03f9c0ad79e9b29503e4",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/CompressNumbersTest.cs": {
+    "mtime": 1796432200.296363,
+    "seen": 1796432225.2102466,
+    "ast_hash": "31908b2015866e8248e4342c373f4f0d",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/CompressWordListTest.cs": {
+    "mtime": 1796432200.2993717,
+    "seen": 1796432225.2102487,
+    "ast_hash": "6fe86d40fb0a502af0e3f083772e9597",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/CompressWordsTest.cs": {
+    "mtime": 1796432200.3003635,
+    "seen": 1796432225.2102513,
+    "ast_hash": "271bf5fe67f0ddb62ab10b43042b1a00",
+    "semantic_hash": ""
+  },
+  "TestTrainingAlgorithms/algorithms/easy/StringCompressionTest.cs": {
+    "mtime": 1796432200.2934046,
+    "seen": 1796432225.2102718,
+    "ast_hash": "776b689a35b16a3389c0c1de84730a06",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/CompressChars.cs": {
+    "mtime": 1796432200.2943609,
+    "seen": 1796432225.210388,
+    "ast_hash": "38681a84bb495b4b64780d8b142cc775",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/CompressNumberList.cs": {
+    "mtime": 1796432200.296363,
+    "seen": 1796432225.2103896,
+    "ast_hash": "958fbc11afd4e142cae31a8ba748d69b",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/CompressNumbers.cs": {
+    "mtime": 1796432200.295367,
+    "seen": 1796432225.2103908,
+    "ast_hash": "41200da1263ef0d105e28ec56c66654c",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/CompressWordList.cs": {
+    "mtime": 1796432200.2983706,
+    "seen": 1796432225.2103922,
+    "ast_hash": "769c0f44910c6272660bf4d460a165ef",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/CompressWords.cs": {
+    "mtime": 1796432200.2993717,
+    "seen": 1796432225.2103937,
+    "ast_hash": "11438f9443bf4924805dc1a1d2037f13",
+    "semantic_hash": ""
+  },
+  "TrainingAlgorithms/algorithms/easy/StringCompression.cs": {
+    "mtime": 1796432200.2934046,
+    "seen": 1796432225.2104049,
+    "ast_hash": "ee526690141dc61cb392667b2b95988c",
     "semantic_hash": ""
   }
 }

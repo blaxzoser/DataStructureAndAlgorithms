@@ -36,7 +36,7 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 | 16 | `RansomNote.CanConstruct` | [RansomNoteTest.cs](../TestTrainingAlgorithms/algorithms/easy/RansomNoteTest.cs) | 20 min (15) | 2026-10-25 | ❌ | Score 6/10, 2 of 10 tests fail (`NullReferenceException` on `null`). Main logic is right (count the note, use up with the magazine, `Count == 0`). The 5 special-case lines at the top cause the bugs: `.Trim()` / `.Length` run before the `null` checks. One line `if (note == null \|\| magazine == null) return false;` replaces all 5 |
 | 19 | `AssignCookies.MaxContentChildren` | [AssignCookiesTest.cs](../TestTrainingAlgorithms/algorithms/easy/AssignCookiesTest.cs) | (15) | | | First greedy (simpler than `ContainerWithMostWater`): sort both, give each cookie to the least greedy sad child |
 | 42 | `StringCompression.Compress` | [StringCompressionTest.cs](../TestTrainingAlgorithms/algorithms/easy/StringCompressionTest.cs) | (15) | | | Base exercise: `string`, group window `start`/`end` |
-| 43 | `CompressChars.Compress` | [CompressCharsTest.cs](../TestTrainingAlgorithms/algorithms/easy/CompressCharsTest.cs) | (15) | | | Rep 1 of `StringCompression`, identical skeleton. Only change: `string` -> `char[]` |
+| 43 | `CompressChars.Compress` | [CompressCharsTest.cs](../TestTrainingAlgorithms/algorithms/easy/CompressCharsTest.cs) | (15) | 2026-12-04 | ❌ | Try 1: 2 of 10 pass (`[]`, `null`). Inner `while` used `||` and `<` instead of `end < n && same`; appended `input[right]` not `input[left]`; `left++` instead of `left = right`; `>` instead of `>=`; `input.ToString()` |
 | 44 | `CompressNumbers.Compress` | [CompressNumbersTest.cs](../TestTrainingAlgorithms/algorithms/easy/CompressNumbersTest.cs) | (15) | | | Rep 2 of `StringCompression`, identical skeleton. Only change: `string` -> `int[]` |
 | 45 | `CompressNumberList.Compress` | [CompressNumberListTest.cs](../TestTrainingAlgorithms/algorithms/easy/CompressNumberListTest.cs) | (15) | | | Rep 3 of `StringCompression`, identical skeleton. Only change: `string` -> `List<int>` (`.Count`) |
 | 46 | `CompressWordList.Compress` | [CompressWordListTest.cs](../TestTrainingAlgorithms/algorithms/easy/CompressWordListTest.cs) | (15) | | | Rep 4 of `StringCompression`, identical skeleton. Only change: `string` -> `List<string>` (`.Count`) |
@@ -86,7 +86,7 @@ dotnet test TestTrainingAlgorithms/TestTrainingAlgorithms.csproj
 
 | Level | Total | ✅ | ❌ | Pending |
 |---|---|---|---|---|
-| Easy | 19 | 8 | 2 | 9 |
+| Easy | 19 | 8 | 3 | 8 |
 | Medium | 23 | 2 | 2 | 19 |
 | Hard | 5 | 1 | 0 | 4 |
-| **All** | **47** | **11** | **4** | **32** |
+| **All** | **47** | **11** | **5** | **31** |

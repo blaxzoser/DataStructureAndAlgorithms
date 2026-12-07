@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 namespace TrainingAlgorithms.algorithms.easy
 {
@@ -37,7 +38,36 @@ namespace TrainingAlgorithms.algorithms.easy
     {
         public string Compress(char[] input)
         {
-            throw new NotImplementedException();
+
+            if (input == null) return null;
+
+            StringBuilder sb = new StringBuilder();
+            int left = 0;
+
+            while (left < input.Length)
+            {
+                char letter = input[left];      // the letter of this group
+                int counter = 0;                // new group, start from 0
+                int right = left;
+
+                // while there are letters AND it is still the same letter
+                while (right < input.Length && input[right] == letter)
+                {
+                    counter++;                  // count it
+                    right++;                    // look at the next one
+                }
+
+                sb.Append($"{letter}{counter}");
+                left = right;                   // the next group starts here
+            }
+
+            string original = string.Concat(input);
+            string compressed = sb.ToString();
+
+            if (compressed.Length >= original.Length)
+                return original;
+
+            return compressed;
         }
     }
 }

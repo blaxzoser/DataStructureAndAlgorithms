@@ -38,7 +38,7 @@ namespace TrainingAlgorithms.algorithms.easy
     {
         public string Compress(List<int> input)
         {
-            throw new NotImplementedException();
+           
         }
     }
 }

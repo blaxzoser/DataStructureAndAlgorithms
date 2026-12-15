@@ -1,4 +1,5 @@
 using System;
+using System.Text;
 
 namespace TrainingAlgorithms.algorithms.easy
 {
@@ -37,7 +38,36 @@ namespace TrainingAlgorithms.algorithms.easy
     {
         public string Compress(int[] input)
         {
-            throw new NotImplementedException();
+            if (input == null)
+                return null;
+
+            if(input.Length == 0)
+                return string.Empty;
+
+            int left = 0;
+            int right = 0;
+            StringBuilder format = new StringBuilder();
+
+            while (left < input.Length) { 
+                var selectedNumber = input[left];
+                int counter = 0;
+                while (right < input.Length && input[right] == selectedNumber)
+                {
+                    right++;
+                    counter++;
+                }
+                var newFormat = $"{selectedNumber}{counter}";
+                format.Append(newFormat);
+                left = right;
+            }
+
+            string original = string.Concat(input);
+            string compressed = format.ToString();
+
+            if (compressed.Length >= original.Length)
+                return original;
+
+            return format.ToString();
         }
     }
 }

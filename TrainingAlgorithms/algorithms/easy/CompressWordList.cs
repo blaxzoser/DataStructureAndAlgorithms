@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Text;
 
 namespace TrainingAlgorithms.algorithms.easy
 {
@@ -38,7 +39,41 @@ namespace TrainingAlgorithms.algorithms.easy
     {
         public string Compress(List<string> input)
         {
-            throw new NotImplementedException();
+            if (input == null)
+                return null;
+
+            if(input.Count == 0) 
+                return string.Empty;
+
+
+            int left = 0;
+            var right = 0;
+            int counter = 0;
+            StringBuilder compress = new StringBuilder();
+
+            while (left < input.Count) { 
+
+                var selectGroup = input[left];
+                counter = 0;
+                
+                while (right < input.Count && selectGroup == input[right]) {
+                    right++;
+                    counter++;
+                }
+
+                var newFormat = $"{selectGroup}{counter}";
+                compress.Append(newFormat);
+                left = right;
+            }
+
+            string original = string.Concat(input);
+            string compressed = compress.ToString();
+
+            if (compressed.Length >= original.Length)
+                return original;
+
+
+            return compress.ToString();
         }
     }
 }
